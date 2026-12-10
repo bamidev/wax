@@ -210,9 +210,8 @@ This is done so that the same config does not create & spawn a docker container 
 
 While in the dev shell your Wax flake, you can use the `db-shell` and `db-container-shell` commands to get to Postgres.
 Moreover, if you are just switching to containers, and you have the config parameter and environment variable set, you might want to re-enter the flake dev shell again and run `build-config`.
-When using containers for Postgres, it needs to be accessed over TCP rather than Unix domain sockets, so the Odoo config file needs to be adjusted accordingly.
 
-Also, this feature appears to not play nice together with `direnv` for some reason.
+Also, this feature appears to not play together very well with `direnv` for some reason.
 
 
 ## Configuration
