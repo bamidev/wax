@@ -92,6 +92,7 @@
             };
 
             odooConfig.options = {
+              addons_path = "wax/addons";
               without_demo = "False"; # Install demo data by default
             }
             //
