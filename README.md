@@ -87,7 +87,7 @@ Here is an example Nix flake for you Odoo project:
       hash = "sha256-...";
     };
 
-    # Newer packages use a different URL format which can not be predetermined. So it needs to be supplied, like so:
+    # Newer packages use a different URL format which can not be predicted. So it needs to be supplied, like so:
     unidecode = pythonPackage {
       pname = "unidecode";
       version = "1.4.0";
