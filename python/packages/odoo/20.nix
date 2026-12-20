@@ -372,6 +372,16 @@ rec {
     hash = "sha256-bFKf62xACYRFJJTFLdn99ZGFr+rMoq/FF0ooqzd1Ghs=";
   };
 
+  rlpycairo = pythonPackage {
+    pname = "rlPyCairo";
+    version = "0.4.0";
+    src = pkgs.fetchurl {
+      url = "https://files.pythonhosted.org/packages/4b/24/09b18821e06de45394d34dda706d34169db6bddd6a403346caa3496b3668/rlpycairo-0.4.0.tar.gz";
+      hash = "sha256-B8LDxHgo6D2cCWV6VOy80al6rJ3BmXgCNEVtNHP6rcc=";
+    };
+
+  };
+
   # python-dateutil / ofxparse dependency. Not in odoo's requirements.txt (a transitive dep we
   # have to supply ourselves).
   six = pythonPackage {
