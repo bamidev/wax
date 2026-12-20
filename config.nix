@@ -11,7 +11,7 @@
 
   repos.spec = {
     odoo = {
-      url = "https://github.com/odoo/odoo.git";
+      url = "https://github.com/OCA/OCB.git";
     };
 
     partner-contact = {
