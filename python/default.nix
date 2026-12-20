@@ -80,21 +80,18 @@ lib.makeOverridable
               else
                 lib.fakeHash;
           };
-          buildInputs =
-            with pkgs;
-            [
-              bzip2
-              cyrus_sasl
-              libffi
-              libxcrypt-legacy
-              ncurses
-              openldap
-              opensslPackage
-              pkg-config
-              readline
-              zlib
-            ]
-            ++ (lib.optional (odooMajorVersion == 20) [ pkgs.cairo ]);
+          buildInputs = with pkgs; [
+            bzip2
+            cyrus_sasl
+            libffi
+            libxcrypt-legacy
+            ncurses
+            openldap
+            opensslPackage
+            pkg-config
+            readline
+            zlib
+          ];
           configureFlags = [
             "--with-openssl=${opensslPackage.dev}"
             "--with-pkg-config=yes"

@@ -54,6 +54,9 @@ rec {
     pname = "cairocffi";
     version = "1.7.1";
     hash = "sha256-LkjuhkiE7Eo6NL+oyauZmfaIKG63FKFaQ+ydBow2VXs=";
+    buildInputs = [
+      pkgs.cairo
+    ];
   };
 
   soupsieve = pythonPackage {
