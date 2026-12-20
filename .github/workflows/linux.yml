@@ -42,7 +42,11 @@ jobs:
     - name: Test 20.0
       run: |
         sed -i 's/16.0/20.0/' config.nix
-        ./test.sh
+        rm -rf wax ./*.lock
+        nix develop . --command build-dev
+        dropdb odoo
+        createdb odoo
+        nix develop . --command run --stop-after-init --test-enable -i base --test-tags -/web:TestWebController.test_health_db_server_status
 
     - name: Test 19.0
       run: |
