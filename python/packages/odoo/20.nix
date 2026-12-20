@@ -381,16 +381,6 @@ rec {
     };
   };
 
-  rlrenderpm = pythonPackage {
-    pname = "rl-renderPM";
-    version = "4.0.3";
-    src = pkgs.fetchurl {
-      url = "https://files.pythonhosted.org/packages/11/23/e34f52864b1218a64904fb7e6d6fc523074b6242db995e7d3759b3ae4e8a/rl_renderPM-4.0.3.tar.gz";
-      hash = "sha256-RoDjTE41eCvItPF13f3uDljjrO3uec3FS7QZ7Aa30Bk=";
-    };
-    buildBackend = "wheel";
-  };
-
   # python-dateutil / ofxparse dependency. Not in odoo's requirements.txt (a transitive dep we
   # have to supply ourselves).
   six = pythonPackage {
