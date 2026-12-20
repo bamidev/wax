@@ -210,6 +210,7 @@
             shell = pkgs.writers.writeBashBin "shell" (
               import ./commands/shell.nix {
                 inherit odooMajorVersion;
+                config = completeConfig;
               }
             );
             upgrade = pkgs.writers.writeBashBin "upgrade" (
