@@ -241,6 +241,13 @@
               . wax/venv/bin/activate
             fi
 
+            ${lib.optionalString (odooMajorVersion == 20) ''
+              # cairocffi (used by rlPyCairo, odoo 20's reportlab renderPM backend) locates
+              # libcairo via dlopen() on bare library names at runtime, which only resolves here
+              # if it's on this path - there's no system-wide one on NixOS.
+              export LD_LIBRARY_PATH="${cairo}/lib''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+            ''}
+
             # Create and start a docker container for the database, if the feature is enabled
             if [ "$WAX_CONTAINERIZED_DB" == "1" ] && [ ${toString completeConfig.database.allow_containerization} == 1 ]; then
               IMAGE_NAME=$(docker load -i ${postgresContainerImage} | awk '/Loaded image:/ {print $3}')
