@@ -119,8 +119,7 @@ let
         dependencies ++ builtins.concatMap (dep: dep.passthru.pythonDependencyClosure or [ ]) dependencies
       );
       transitiveRuntimeLibraries = lib.unique (
-        runtimeLibraries
-        ++ builtins.concatMap (dep: dep.passthru.runtimeLibraries or [ ]) dependencies
+        runtimeLibraries ++ builtins.concatMap (dep: dep.passthru.runtimeLibraries or [ ]) dependencies
       );
       runtimeLibraryPath = lib.makeLibraryPath transitiveRuntimeLibraries;
     in
