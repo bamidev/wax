@@ -8,9 +8,9 @@
 
   outputs =
     {
-      self,
       flake-utils,
       wax,
+      ...
     }:
     flake-utils.lib.eachDefaultSystem (system: {
       devShells.default = wax.lib.mkOdooShell {

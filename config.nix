@@ -4,7 +4,8 @@
 
   odooConfig = {
     options = {
-      workers = 4;
+      # Necessary for unit tests
+      workers = 0;
     };
   };
 
