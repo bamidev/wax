@@ -124,6 +124,17 @@ rec {
     hash = "sha256-8IpOJ2w6FYOobc4+NKuj/gTQK7ot1R7RYQYkToqSPjs=";
   };
 
+  # reportlab's text2Path machinery (reportlab.graphics.utils) needs this to turn font glyphs
+  # into vector paths - it's one of only two backends it ever tries ('freetype' or the compiled
+  # '_renderPM' extension we don't have), not something rlPyCairo/cairocffi covers.
+  freetype-py = pythonPackage {
+    pname = "freetype-py";
+    version = "2.5.1";
+    extension = "zip";
+    hash = "sha256-z+JoahdNDdPXGp2O6b9qLCP1hyOFz4zp8kr4PQduL70=";
+    pythonImportsCheck = [ "freetype" ];
+  };
+
   freezegun = pythonPackage {
     pname = "freezegun";
     version = "1.2.1";
