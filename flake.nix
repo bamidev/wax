@@ -67,6 +67,15 @@
               pythonPackage = python.pythonPackage pythonDefaultPackages;
             };
 
+          # Shared libraries that some installed python package dynamically loads at runtime
+          # (e.g. cairocffi loading libcairo, freetype-py loading libfreetype) rather than linking
+          # against at build time - see the `runtimeLibraries` doc comment in packages/build.nix.
+          pythonRuntimeLibraries = lib.unique (
+            builtins.concatMap (pkg: pkg.passthru.runtimeLibraries or [ ]) (
+              builtins.attrValues pythonPackages ++ builtins.attrValues devPythonPackages
+            )
+          );
+
           postgresContainerImage =
             if completeConfig.database.allow_containerization && completeConfig.database.name != null then
               import ./db-image.nix {
@@ -241,11 +250,11 @@
               . wax/venv/bin/activate
             fi
 
-            ${lib.optionalString (odooMajorVersion == 20) ''
-              # cairocffi (used by rlPyCairo, odoo 20's reportlab renderPM backend) locates
-              # libcairo via dlopen() on bare library names at runtime, which only resolves here
-              # if it's on this path - there's no system-wide one on NixOS.
-              export LD_LIBRARY_PATH="${cairo}/lib''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+            ${lib.optionalString (pythonRuntimeLibraries != [ ]) ''
+              # Some installed python package dynamically loads one of these at runtime (e.g.
+              # cairocffi loading libcairo) rather than linking against it at build time, which
+              # only resolves here if it's on this path - there's no system-wide one on NixOS.
+              export LD_LIBRARY_PATH="${lib.makeLibraryPath pythonRuntimeLibraries}''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
             ''}
 
             # Create and start a docker container for the database, if the feature is enabled

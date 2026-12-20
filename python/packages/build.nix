@@ -83,6 +83,16 @@ let
       # A depends on B and B depends on C, A needing C on its own PYTHONPATH even though A never
       # imports C directly, only because B does.
       dependencies ? [ ],
+      # Shared libraries this package (or any of its `dependencies`) dynamically loads at Python
+      # runtime - e.g. via ctypes.CDLL()/cffi's dlopen() on a bare library name (cairocffi loading
+      # libcairo, freetype-py loading libfreetype, ...) - rather than linking against at build
+      # time. buildInputs/NIX_LDFLAGS and fixupPhase's RPATH-patching never reach this kind of
+      # lookup at all: there's no compiler invocation and no ELF binary of this package's own to
+      # patch, just a runtime dlopen() call that only ever consults LD_LIBRARY_PATH or an absolute
+      # path. Collected transitively like `dependencies` above and exposed via passthru, so
+      # anything needing a working runtime for this closure (installCheckPhase below, or the dev
+      # shell) can set LD_LIBRARY_PATH to the union of every library every installed package needs.
+      runtimeLibraries ? [ ],
       # Module names to try importing after install, as a cheap smoke test.
       pythonImportsCheck ? [ ],
       patches ? [ ],
@@ -108,6 +118,11 @@ let
       transitiveDependencies = lib.unique (
         dependencies ++ builtins.concatMap (dep: dep.passthru.pythonDependencyClosure or [ ]) dependencies
       );
+      transitiveRuntimeLibraries = lib.unique (
+        runtimeLibraries
+        ++ builtins.concatMap (dep: dep.passthru.runtimeLibraries or [ ]) dependencies
+      );
+      runtimeLibraryPath = lib.makeLibraryPath transitiveRuntimeLibraries;
     in
     pkgs.stdenv.mkDerivation (
       {
@@ -246,6 +261,7 @@ let
 
         doInstallCheck = pythonImportsCheck != [ ];
         installCheckPhase = ''
+          LD_LIBRARY_PATH="${runtimeLibraryPath}''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH" \
           PYTHONPATH="$out/${sitePackages}:$PYTHONPATH" ${pythonExecutable} -c '${
             lib.concatMapStringsSep "; " (moduleName: "import ${moduleName}") pythonImportsCheck
           }'
@@ -254,6 +270,7 @@ let
         passthru = {
           inherit sitePackages pname version;
           pythonDependencyClosure = transitiveDependencies;
+          runtimeLibraries = transitiveRuntimeLibraries;
         };
       }
       // lib.optionalAttrs (cargoLockFile != null) {

@@ -54,6 +54,8 @@ rec {
     pname = "cairocffi";
     version = "1.7.1";
     hash = "sha256-LkjuhkiE7Eo6NL+oyauZmfaIKG63FKFaQ+ydBow2VXs=";
+    runtimeLibraries = [ pkgs.cairo ];
+    pythonImportsCheck = [ "cairocffi" ];
   };
 
   soupsieve = pythonPackage {
@@ -131,8 +133,12 @@ rec {
     pname = "freetype-py";
     version = "2.5.1";
     extension = "zip";
-    hash = "sha256-z+JoahdNDdPXGp2O6b9qLCP1hyOFz4zp8kr4PQduL70=";
+    runtimeLibraries = [ pkgs.freetype ];
     pythonImportsCheck = [ "freetype" ];
+    src = pkgs.fetchzip {
+      url = "https://files.pythonhosted.org/packages/d0/9c/61ba17f846b922c2d6d101cc886b0e8fb597c109cedfcb39b8c5d2304b54/freetype-py-2.5.1.zip";
+      hash = "sha256-SzCVog8KRca/gf8PUtcOTlrnYFJD4S2qybd3zE2nG1k=";
+    };
   };
 
   freezegun = pythonPackage {
