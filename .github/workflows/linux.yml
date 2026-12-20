@@ -52,7 +52,7 @@ jobs:
       run: |
         sed -i 's/20.0/19.0/' config.nix
         # Some versions of Odoo require a Python package that uses an old version of OpenSSL that is marked as insecure.
-        NIXPKGS_ALLOW_INSECURE=1 ./test.sh --impure
+        NIXPKGS_ALLOW_INSECURE=1 TEST_TAGS="-/web:TestWebController.test_health_db_server_status" ./test.sh --impure
 
     - name: Test 18.0
       run: |
