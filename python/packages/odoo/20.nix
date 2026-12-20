@@ -50,6 +50,12 @@ rec {
     pythonImportsCheck = [ "bs4" ];
   };
 
+  cairocffi = pythonPackage {
+    pname = "cairocffi";
+    version = "1.7.1";
+    hash = "sha256-LkjuhkiE7Eo6NL+oyauZmfaIKG63FKFaQ+ydBow2VXs=";
+  };
+
   soupsieve = pythonPackage {
     pname = "soupsieve";
     version = "2.10";
