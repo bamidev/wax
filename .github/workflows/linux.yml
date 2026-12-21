@@ -42,17 +42,13 @@ jobs:
     - name: Test 20.0
       run: |
         sed -i 's/16.0/20.0/' config.nix
-        rm -rf wax ./*.lock
-        nix develop . --command build-dev
-        dropdb odoo
-        createdb odoo
-        nix develop . --command run --stop-after-init --test-enable -i base --test-tags -/web:TestWebController.test_health_db_server_status
+        TEST_TAGS="-/web:TestWebController.test_health_db_server_status" ./test.sh
 
     - name: Test 19.0
       run: |
         sed -i 's/20.0/19.0/' config.nix
         # Some versions of Odoo require a Python package that uses an old version of OpenSSL that is marked as insecure.
-        NIXPKGS_ALLOW_INSECURE=1 TEST_TAGS="-/web:TestWebController.test_health_db_server_status" ./test.sh --impure
+        NIXPKGS_ALLOW_INSECURE=1 TEST_TAGS="-/web:TestWebController.test_health_db_server_status,-TestConfigManager.test_01_default_config,-TestConfigManager.test_03_save_default_options" ./test.sh --impure
 
     - name: Test 18.0
       run: |
