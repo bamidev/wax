@@ -273,6 +273,11 @@
                 echo Starting database container...
                 docker start -a "$CONTAINER_ID" >> wax/log/postgres.log 2>&1 &
                 trap "docker container stop '$CONTAINER_ID' && echo Stopped Postgres container." EXIT
+
+                echo Waiting for database container to become ready...
+                until ${completeConfig.database.package}/bin/psql -h 127.0.0.1 -p ${toString completeConfig.database.container_port} -U odoo -d ${completeConfig.database.name} -c '\q' >/dev/null 2>&1; do
+                  sleep 0.5
+                done
               fi
             fi
 
