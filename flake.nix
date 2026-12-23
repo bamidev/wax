@@ -275,7 +275,8 @@
                 trap "docker container stop '$CONTAINER_ID' && echo Stopped Postgres container." EXIT
 
                 echo Waiting for database container to become ready...
-                until ${completeConfig.database.package}/bin/psql -h 127.0.0.1 -p ${toString completeConfig.database.container_port} -U odoo -d ${completeConfig.database.name} -c '\q' >/dev/null 2>&1; do
+                for i in $(seq 1 10); do
+                  ${completeConfig.database.package}/bin/psql -h 127.0.0.1 -p ${toString completeConfig.database.container_port} -U odoo -d ${completeConfig.database.name} -c '\q' >/dev/null 2>&1 && break
                   sleep 0.5
                 done
               fi
